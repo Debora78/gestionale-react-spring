@@ -2,9 +2,11 @@ package com.progetto.gestionale.util;
 import com.progetto.gestionale.entity.Progetto;
 import com.progetto.gestionale.entity.Reparto;
 import com.progetto.gestionale.entity.Dipendente;
+import com.progetto.gestionale.entity.Prodotto;
 import com.progetto.gestionale.dto.ProgettoDTO;
 import com.progetto.gestionale.dto.DipendenteDTO;
 import com.progetto.gestionale.dto.RepartoDTO;
+import com.progetto.gestionale.dto.ProdottoDTO;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -142,5 +144,47 @@ public class MapperUtils {
         progetto.setDataFine(dto.getDataFine());
 
         return progetto;
+    }
+
+    // Converto Prodotto in ProdottoDTO
+    public static ProdottoDTO toProdottoDTO(Prodotto prodotto){
+        if(prodotto == null){
+            return null;
+        }
+        ProdottoDTO dto = new ProdottoDTO();
+
+        dto.setId(prodotto.getId());
+        dto.setTitolo(prodotto.getTitolo());
+        dto.setDescrizione(prodotto.getDescrizione());
+        dto.setUrlImmagine(prodotto.getUrlImmagine());
+        dto.setPrezzo(prodotto.getPrezzo());
+        dto.setDisponibile(prodotto.getDisponibile());
+        dto.setQuantitaMagazzino(prodotto.getQuantitaMagazzino());
+        dto.setDataCreazione(prodotto.getDataCreazione());
+        dto.setDataUltimoAggiornamento(prodotto.getDataUltimoAggiornamento());
+
+        return dto;
+    }
+
+    /*
+    Converto un ProdottoDTO in entità Prodotto.
+    Qui non si setta id e le date di creazione/aggiornamento.
+    Le operazioni vanno fatte nel service perché richiedono accesso al DB
+     */
+    public static Prodotto toProdottoEntity(ProdottoDTO dto){
+        if(dto == null){
+            return null;
+        }
+
+        Prodotto prodotto = new Prodotto();
+
+        prodotto.setTitolo(dto.getTitolo());
+        prodotto.setDescrizione(dto.getDescrizione());
+        prodotto.setUrlImmagine(dto.getUrlImmagine());
+        prodotto.setPrezzo(dto.getPrezzo());
+        prodotto.setDisponibile(dto.getDisponibile());
+        prodotto.setQuantitaMagazzino(dto.getQuantitaMagazzino());
+
+        return prodotto;
     }
 }
