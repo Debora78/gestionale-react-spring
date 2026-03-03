@@ -1,31 +1,49 @@
+/**
+ * ============================================================================
+ * FILE: package.json
+ * ============================================================================
+ * File di configurazione del progetto Node.js/React frontend.
+ * Definisce dipendenze, script e metadati del progetto.
+ * 
+ * Sezioni principali:
+ * - scripts: comandi npm disponibili
+ * - dependencies: librerie per produzione
+ * - devDependencies: librerie per sviluppo
+ * 
+ * @author Industriatech
+ * @version 1.0
+ */
 {
-  "name": "frontend",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "name": "frontend",              // Nome del pacchetto
+  "private": true,                 // true: impedisce pubblicazione su npm
+  "version": "0.0.0",              // Versione del progetto (semver)
+  "type": "module",                // Abilita sintassi ES6 modules (import/export)
+  
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "dev": "vite",                 // Avvia server di sviluppo Vite
+    "build": "vite build",         // Compila per produzione
+    "lint": "eslint .",            // Esegue controllo linting codice
+    "preview": "vite preview"      // Anteprima build produzione
   },
+  
   "dependencies": {
-    "@tailwindcss/vite": "^4.2.1",
-    "axios": "^1.13.5",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "react-router": "^7.13.1",
-    "tailwindcss": "^4.2.1"
+    "@tailwindcss/vite": "^4.2.1", // Plugin Tailwind CSS per Vite
+    "axios": "^1.13.5",            // Libreria per chiamate HTTP
+    "react": "^19.2.0",            // Framework UI React (versione 19)
+    "react-dom": "^19.2.0",        // DOM rendering per React
+    "react-router": "^7.13.1",     // Routing per applicazioni React
+    "tailwindcss": "^4.2.1"        // Framework CSS utility-first
   },
+  
   "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^5.1.1",
-    "eslint": "^9.39.1",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.24",
-    "globals": "^16.5.0",
-    "vite": "^7.3.1"
+    "@eslint/js": "^9.39.1",       // Configurazione ESLint raccomandata
+    "@types/react": "^19.2.7",     // Type definitions per React
+    "@types/react-dom": "^19.2.3", // Type definitions per React DOM
+    "@vitejs/plugin-react": "^5.1.1", // Plugin React per Vite
+    "eslint": "^9.39.1",           // Linter per JavaScript/JSX
+    "eslint-plugin-react-hooks": "^7.0.1", // Regole ESLint per hooks React
+    "eslint-plugin-react-refresh": "^0.4.24", // Regole per Fast Refresh
+    "globals": "^16.5.0",          // Variabili globali per ESLint
+    "vite": "^7.3.1"               // Build tool e dev server veloce
   }
 }

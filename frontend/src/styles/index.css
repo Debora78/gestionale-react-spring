@@ -1,34 +1,943 @@
+/**
+ * ============================================================================
+ * FILE: index.css
+ * ============================================================================
+ * Foglio di stile principale dell'applicazione Gestionale Industriatech.
+ * Contiene tutte le regole CSS per il layout, i componenti e lo styling
+ * dell'interfaccia utente. Include variabili CSS, reset, layout sidebar,
+ * form, tabelle, bottoni e responsive design.
+ * 
+ * @author Industriatech
+ * @version 1.0
+ */
+
 @import "tailwindcss";
 
-/* IMPORTANTE per il "content" */
+/* ========================================
+   VARIABILI CSS E COLORI
+   ======================================== */
+/**
+ * :root - Definisce le variabili CSS globali
+ * Queste variabili sono accessibili in tutto il documento e permettono
+ * di mantenere una coerenza cromatica e facilitare modifiche future.
+ */
+:root {
+  --primary-color: #3b82f6;        /* Colore primario (blu) per azioni principali */
+  --primary-hover: #2563eb;        /* Colore primario scuro per hover */
+  --secondary-color: #6b7280;      /* Colore secondario (grigio) per azioni secondarie */
+  --secondary-hover: #4b5563;      /* Colore secondario scuro per hover */
+  --success-color: #10b981;        /* Colore successo (verde) per operazioni riuscite */
+  --danger-color: #ef4444;         /* Colore pericolo (rosso) per eliminazioni/errori */
+  --warning-color: #f59e0b;        /* Colore avviso (arancione) per warning */
+  --bg-color: #f3f4f6;             /* Colore di sfondo generale della pagina */
+  --card-bg: #ffffff;              /* Colore di sfondo delle card */
+  --text-primary: #111827;         /* Colore del testo principale */
+  --text-secondary: #6b7280;       /* Colore del testo secondario */
+  --border-color: #e5e7eb;         /* Colore dei bordi */
+  --sidebar-width: 280px;          /* Larghezza della sidebar quando espansa */
+}
+
+/* ========================================
+   RESET E BASE
+   ======================================== */
+/**
+ * * - Reset universale
+ * Applica box-sizing: border-box a tutti gli elementi per includere
+ * padding e border nelle dimensioni totali degli elementi.
+ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/**
+ * body - Stile del corpo della pagina
+ * Imposta il font di base, il colore del testo e l'interlinea.
+ */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ========================================
+   LAYOUT PRINCIPALE
+   ======================================== */
+/**
+ * #main - Contenitore principale dell'applicazione
+ * Utilizza flexbox per disporre sidebar e contenuto principale affiancati.
+ */
+#main {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+/**
+ * #sidebar - Barra laterale di navigazione
+ * Posizionata in modo fisso a sinistra, occupa tutta l'altezza della viewport.
+ * Include transizioni per l'effetto di espansione/contrazione.
+ */
+#sidebar {
+  width: var(--sidebar-width);
+  background: linear-gradient(180deg, #1e3a5f 0%, #2d5a87 100%);
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  transition: width 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+/**
+ * #sidebar.closed - Sidebar quando è collassata
+ * Larghezza ridotta a 80px per mostrare solo le icone.
+ */
+#sidebar.closed {
+  width: 80px;
+}
+
+/**
+ * #sidebar.open - Sidebar quando è espansa
+ * Larghezza completa definita dalla variabile --sidebar-width.
+ */
+#sidebar.open {
+  width: var(--sidebar-width);
+}
+
+/**
+ * #content - Contenuto principale della pagina
+ * Si posiziona a destra della sidebar con margine dinamico.
+ */
 #content {
-    width: calc(100% - 320px);
-    margin-right: 0;
-    margin-left: auto;
-    padding: 20px;
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
+  padding: 30px;
+  background-color: var(--bg-color);
+  min-height: 100vh;
+  transition: all 0.3s ease;
 }
 
-/* Titoli */
-h1 {
-    font-size: 34px;
+/**
+ * #content.sidebar-open - Contenuto con sidebar espansa
+ */
+#content.sidebar-open {
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
 }
 
-h2 {
-    font-size: 22px;
+/**
+ * #content.sidebar-closed - Contenuto con sidebar collassata
+ * Margine ridotto per sfruttare lo spazio liberato.
+ */
+#content.sidebar-closed {
+  width: calc(100% - 80px);
+  margin-left: 80px;
 }
 
-/* FORM */
+/* ========================================
+   SIDEBAR STYLES
+   ======================================== */
+/**
+ * .sidebar-header - Intestazione della sidebar
+ * Contiene il titolo dell'applicazione e la versione.
+ */
+.sidebar-header {
+  padding: 25px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+/**
+ * #sidebar.closed .sidebar-header - Header con sidebar collassata
+ * Padding ridotto e testo centrato.
+ */
+#sidebar.closed .sidebar-header {
+  padding: 25px 10px;
+  text-align: center;
+}
+
+/**
+ * .sidebar-title - Titolo della sidebar
+ * Allineamento flessibile per icona e testo.
+ */
+.sidebar-title {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+/**
+ * #sidebar.closed .sidebar-title - Titolo con sidebar collassata
+ * Solo centratura senza testo visibile.
+ */
+#sidebar.closed .sidebar-title {
+  justify-content: center;
+}
+
+/**
+ * .sidebar-subtitle - Sottotitolo della sidebar
+ * Mostra la versione dell'applicazione.
+ */
+.sidebar-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  margin-top: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/**
+ * .navigation-bar - Barra di navigazione nella sidebar
+ * Contiene i link alle varie pagine dell'applicazione.
+ */
+.navigation-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 15px;
+  flex: 1;
+}
+
+/**
+ * #sidebar.closed .navigation-bar - Navigation con sidebar collassata
+ * Allineamento centrale delle icone.
+ */
+#sidebar.closed .navigation-bar {
+  padding: 10px 5px;
+  align-items: center;
+}
+
+/**
+ * .navigation-bar a - Link di navigazione
+ * Stile per ogni voce del menu.
+ */
+.navigation-bar a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 14px 18px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/**
+ * #sidebar.closed .navigation-bar a - Link con sidebar collassata
+ * Padding quadrato e solo icona visibile.
+ */
+#sidebar.closed .navigation-bar a {
+  padding: 14px;
+  justify-content: center;
+  gap: 0;
+}
+
+/**
+ * .navigation-bar a:hover - Effetto hover sui link
+ * Highlight dello sfondo e leggero spostamento.
+ */
+.navigation-bar a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transform: translateX(5px);
+}
+
+/**
+ * #sidebar.closed .navigation-bar a:hover - Hover con sidebar collassata
+ * Nessuno spostamento laterale.
+ */
+#sidebar.closed .navigation-bar a:hover {
+  transform: none;
+}
+
+/**
+ * .navigation-bar a.active - Link attivo (pagina corrente)
+ * Evidenziato con colore di sfondo e bordo sinistro.
+ */
+.navigation-bar a.active {
+  background-color: rgba(59, 130, 246, 0.3);
+  color: #ffffff;
+  border-left: 3px solid var(--primary-color);
+}
+
+/**
+ * #sidebar.closed .navigation-bar a.active - Attivo con sidebar collassata
+ * Bordo inferiore invece di quello sinistro.
+ */
+#sidebar.closed .navigation-bar a.active {
+  border-left: none;
+  border-bottom: 3px solid var(--primary-color);
+}
+
+/**
+ * .menu-icon - Icona del menu
+ * Dimensione dell'icona emoji/SVG.
+ */
+.menu-icon {
+  font-size: 20px;
+}
+
+/**
+ * .menu-label - Etichetta testuale del menu
+ * Visibile solo quando la sidebar è espansa.
+ */
+.menu-label {
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+/**
+ * #sidebar.closed .menu-label - Label con sidebar collassata
+ * Nascosta con opacity 0.
+ */
+#sidebar.closed .menu-label {
+  opacity: 0;
+  display: none;
+}
+
+/**
+ * .sidebar-toggle - Pulsante per espandere/collassare la sidebar
+ * Posizionato in basso a destra nella sidebar.
+ */
+.sidebar-toggle {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/**
+ * #sidebar.closed .sidebar-toggle - Toggle con sidebar collassata
+ * Centrato orizzontalmente.
+ */
+#sidebar.closed .sidebar-toggle {
+  right: 50%;
+  transform: translateX(50%);
+}
+
+/**
+ * .sidebar-toggle:hover - Effetto hover sul toggle
+ * Aumento dell'opacità del bordo e sfondo.
+ */
+.sidebar-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ========================================
+   PAGE HEADER
+   ======================================== */
+/**
+ * .page-container - Contenitore principale della pagina
+ * 
+ * max-width: limita la larghezza massima a 1400px
+ * margin: 0 auto - centra il contenitore orizzontalmente
+ */
+.page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/**
+ * .page-header - Intestazione di ogni pagina
+ * 
+ * Contiene titolo (h1) e sottotitolo della pagina.
+ * margin-bottom: spazio sotto l'header
+ * padding-bottom: spazio interno sotto il testo
+ * border-bottom: linea divisoria sotto l'header
+ */
+.page-header {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border-color);
+}
+
+/**
+ * .page-header h1 - Titolo principale della pagina
+ * 
+ * font-size: 32px - dimensione grande per il titolo
+ * font-weight: 700 - testo in grassetto
+ * display: flex - allinea icona emoji e testo
+ * gap: 12px - spazio tra icona e testo
+ */
+.page-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/**
+ * .page-subtitle - Sottotitolo descrittivo della pagina
+ * 
+ * Colore secondary per dare meno enfasi rispetto al titolo.
+ */
+.page-subtitle {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* ========================================
+   CONTENT GRID LAYOUT
+   ======================================== */
+/**
+ * .content-grid - Layout a griglia per form e lista
+ * 
+ * display: grid - usa CSS Grid Layout
+ * grid-template-columns: 400px 1fr - due colonne:
+ *   - 400px: colonna sinistra fissa per il form
+ *   - 1fr: colonna destra flessibile per la lista
+ * gap: 25px - spazio tra le due colonne
+ * align-items: start - allinea gli elementi in alto
+ * 
+ * Media query: sotto 1024px, le colonne diventano 1fr (stack verticale)
+ */
+.content-grid {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+   CARD STYLES
+   ======================================== */
+/**
+ * .form-card, .list-card - Schede contenitore per form e lista
+ * 
+ * Stile comune per entrambi i pannelli della pagina:
+ * - background: bianco
+ * - border-radius: 16px - angoli arrotondati
+ * - box-shadow: ombra sottile per effetto di profondità
+ * - border: bordo sottile grigio
+ */
+.form-card,
+.list-card {
+  background-color: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 25px;
+  border: 1px solid var(--border-color);
+}
+
+/**
+ * .form-card h2, .list-card h2 - Titoli delle card
+ * 
+ * Stile per i titoli interni (es. "✏️ Modifica Prodotto")
+ */
+.form-card h2,
+.list-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* ========================================
+   FORM STYLES
+   ======================================== */
+/**
+ * form - Contenitore del form
+ * 
+ * display: flex, flex-direction: column - elementi impilati verticalmente
+ * gap: 18px - spazio tra ogni campo del form
+ */
 form {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/**
+ * .form-group - Gruppo per ogni campo del form
+ * 
+ * Contiene label + input.
+ * min-width: 0 - previene overflow in grid layout
+ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/**
+ * .form-row - Riga con due campi affiancati
+ * 
+ * display: grid - usa CSS Grid
+ * grid-template-columns: repeat(2, minmax(0, 1fr)) - due colonne uguali
+ *   minmax(0, 1fr) - previene overflow del contenuto
+ * gap: 15px - spazio tra i due campi
+ * width: 100% - occupa tutta la larghezza disponibile
+ * 
+ * Media query: sotto 500px, le colonne diventano 1fr (stack verticale)
+ */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
+@media (max-width: 500px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+label {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-primary);
 }
 
 .form-input {
-    @apply border border-solid border-black p-[5px] rounded-md w-full;
+  padding: 12px 15px;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background-color: #ffffff;
+  color: var(--text-primary);
+  font-family: inherit;
+  width: 100%;
+  max-width: 100%;
 }
 
-.form-submit-btn {
-    @apply bg-blue-400 p-[6px] text-white rounded-md w-full;
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.form-input.textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-input[type="number"]::-webkit-inner-spin-button,
+.form-input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+.form-input[type="date"] {
+  cursor: pointer;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+/* Checkbox */
+.checkbox-group {
+  margin-top: 10px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* ========================================
+   BUTTON STYLES
+   ======================================== */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  flex: 1;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: var(--secondary-hover);
+}
+
+.btn-icon {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 16px;
+  background-color: transparent;
+}
+
+.btn-icon:hover {
+  transform: scale(1.1);
+}
+
+.btn-edit:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+.btn-delete:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* ========================================
+   TABLE STYLES
+   ======================================== */
+.table-container {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table thead {
+  background-color: #f9fafb;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.data-table th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.data-table td {
+  padding: 15px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.data-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.description-cell {
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.actions-cell {
+  display: flex;
+  gap: 5px;
+}
+
+/* Product Image */
+.product-image-cell {
+  width: 70px;
+}
+
+.product-thumbnail {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.product-placeholder {
+  width: 50px;
+  height: 50px;
+  background-color: #e5e7eb;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ========================================
+   STATUS BADGES
+   ======================================== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-success {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success-color);
+}
+
+.status-danger {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+}
+
+/* ========================================
+   CARD GRID (for Reparti)
+   ======================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card-item {
+  background-color: #f9fafb;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px;
+  transition: all 0.3s ease;
+}
+
+.card-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.card-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.card-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* ========================================
+   EMPTY STATE & LOADING
+   ======================================== */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+
+.empty-state p {
+  font-size: 16px;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  font-style: italic;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ========================================
+   ALERTS
+   ======================================== */
+.alert {
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.alert-error {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.alert-success {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--success-color);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+  #sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  #content {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .navigation-bar {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px;
+  }
+
+  .navigation-bar a {
+    white-space: nowrap;
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .data-table {
+    font-size: 13px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px;
+  }
 }

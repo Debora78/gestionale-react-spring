@@ -1,114 +1,311 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
-	<parent>
-		<groupId>org.springframework.boot</groupId>
-		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.0.3</version>
-		<relativePath/> <!-- lookup parent from repository -->
-	</parent>
-	<groupId>com.progetto</groupId>
-	<artifactId>gestionale</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
-	<name>gestionale</name>
-	<description>Demo project for Spring Boot</description>
-	<url/>
-	<licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
-	<properties>
-		<java.version>21</java.version>
-	</properties>
-	<dependencies>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jpa</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-webmvc</artifactId>
-		</dependency>
 
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-devtools</artifactId>
-			<scope>runtime</scope>
-			<optional>true</optional>
-		</dependency>
-		<dependency>
-			<groupId>com.mysql</groupId>
-			<artifactId>mysql-connector-j</artifactId>
-			<scope>runtime</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.projectlombok</groupId>
-			<artifactId>lombok</artifactId>
-			<optional>true</optional>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-webmvc-test</artifactId>
-			<scope>test</scope>
-		</dependency>
+<!--
+  ============================================================================
+  FILE: pom.xml
+  ============================================================================
+  Project Object Model (POM) file per Maven.
+  Definisce tutte le configurazioni del progetto backend Spring Boot:
+  - Dipendenze (librerie)
+  - Plugin di build
+  - Proprietà del progetto
+  - Configurazioni di compilazione
+  
+  Maven: strumento di build automation per Java
+  - Scarica automaticamente le dipendenze
+  - Compila il codice
+  - Esegue i test
+  - Crea il pacchetto eseguibile (JAR)
+  
+  @author Industriatech
+  @version 1.0
+  ============================================================================
+-->
 
-		<dependency>
-			<groupId>org.mariadb.jdbc</groupId>
-			<artifactId>mariadb-java-client</artifactId>
-			<scope>runtime</scope>
-		</dependency>
+<project 
+    xmlns="http://maven.apache.org/POM/4.0.0" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+        https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    
+    <!-- 
+    Modello Maven utilizzato (versione 4.0.0 è lo standard attuale)
+    -->
+    <modelVersion>4.0.0</modelVersion>
 
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-actuator</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-validation</artifactId>
-		</dependency>
-	</dependencies>
+    <!-- 
+    ============================================================================
+    CONFIGURAZIONE PARENT - SPRING BOOT STARTER
+    ============================================================================
+    Spring Boot "parent" fornisce configurazioni predefinite:
+    - Versioni compatibili di tutte le dipendenze
+    - Plugin di build preconfigurati
+    - Default per compilazione e testing
+    
+    In pratica: erediti tutta la configurazione "best practice" di Spring Boot.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.3</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
 
-	<build>
-		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<configuration>
-					<annotationProcessorPaths>
-						<path>
-							<groupId>org.projectlombok</groupId>
-							<artifactId>lombok</artifactId>
-						</path>
-					</annotationProcessorPaths>
-				</configuration>
-			</plugin>
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
-				<configuration>
-					<excludes>
-						<exclude>
-							<groupId>org.projectlombok</groupId>
-							<artifactId>lombok</artifactId>
-						</exclude>
-					</excludes>
-				</configuration>
-			</plugin>
-		</plugins>
-	</build>
+    <!-- 
+    ============================================================================
+    INFORMAZIONI DEL PROGETTO
+    ============================================================================
+    -->
+
+    <!-- Group ID: identificativo del gruppo/organizzazione (reverse domain) -->
+    <groupId>com.progetto</groupId>
+    
+    <!-- Artifact ID: nome del progetto/artefatto -->
+    <artifactId>gestionale</artifactId>
+    
+    <!-- Versione: segue Semantic Versioning (major.minor.patch) -->
+    <version>0.0.1-SNAPSHOT</version>
+    
+    <!-- Nome visualizzabile del progetto -->
+    <name>gestionale</name>
+    
+    <!-- Descrizione del progetto -->
+    <description>Demo project for Spring Boot</description>
+
+    <!-- 
+    ============================================================================
+    LICENZE, SVILUPPATORI, SCM
+    ============================================================================
+    Metadati opzionali per pubblicazione su repository pubblici.
+    -->
+    <url/>
+    <licenses>
+        <license/>
+    </licenses>
+    <developers>
+        <developer/>
+    </developers>
+    <scm>
+        <connection/>
+        <developerConnection/>
+        <tag/>
+        <url/>
+    </scm>
+
+    <!-- 
+    ============================================================================
+    PROPRIETÀ DEL PROGETTO
+    ============================================================================
+    Variabili utilizzabili in tutto il POM con ${nome.proprietà}
+    -->
+    <properties>
+        <!-- Versione di Java da utilizzare per compilazione ed esecuzione -->
+        <java.version>21</java.version>
+    </properties>
+
+    <!-- 
+    ============================================================================
+    DIPENDENZE
+    ============================================================================
+    Librerie necessarie per l'applicazione.
+    Maven scarica automaticamente queste dipendenze dai repository.
+    
+    Ogni dipendenza ha:
+    - groupId: organizzazione che mantiene la libreria
+    - artifactId: nome della libreria
+    - version: versione (gestita automaticamente da Spring Boot parent)
+    - scope: quando la dipendenza è necessaria (compile, runtime, test)
+    -->
+    <dependencies>
+
+        <!-- 
+        SPRING BOOT STARTER DATA JPA
+        Include: Spring Data JPA, Hibernate, connessione database
+        Usato per: ORM (Object-Relational Mapping), repository, entity
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- 
+        SPRING BOOT STARTER WEBMVC
+        Include: Spring MVC, Tomcat embedded, REST APIs
+        Usato per: Creare endpoint REST, gestire richieste HTTP
+        NOTA: In Spring Boot 3+ si chiama "web" invece di "webmvc"
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!-- 
+        SPRING BOOT DEVTOOLS
+        Strumenti per sviluppo: hot-reload, restart automatico
+        Usato per: Velocizzare lo sviluppo (cambi codice, si riavvia da solo)
+        Scope: runtime (solo durante l'esecuzione, non in produzione)
+        Optional: true (non viene transitivamente incluso in altri progetti)
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- 
+        MYSQL CONNECTOR
+        Driver JDBC per connettersi a database MySQL
+        Usato per: Comunicazione Java-MySQL
+        Scope: runtime (serve solo all'esecuzione, non in compilazione)
+        NOTA: Se usi MariaDB, decommenta la dipendenza mariadb-java-client
+        -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- 
+        LOMBOK
+        Libreria per ridurre boilerplate code (getter, setter, constructor)
+        Usato per: @Data, @Getter, @Setter, @Builder, ecc.
+        Optional: true (non è necessaria per chi usa questa libreria)
+        NOTA: Le annotazioni Lombok sono processate a compile-time
+        -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- 
+        SPRING BOOT STARTER TEST
+        Include: JUnit, Mockito, Spring Test, AssertJ
+        Usato per: Scrivere ed eseguire test unitari e di integrazione
+        Scope: test (solo durante l'esecuzione dei test)
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- 
+        SPRING BOOT STARTER WEBMVC TEST
+        Include: test per Spring MVC, MockMvc
+        Usato per: Testare controller REST
+        Scope: test (solo durante l'esecuzione dei test)
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- 
+        MARIADB JAVA CLIENT
+        Driver JDBC per connettersi a database MariaDB
+        Usato per: Comunicazione Java-MariaDB
+        Scope: runtime (serve solo all'esecuzione)
+        NOTA: Alternativa a MySQL Connector se usi MariaDB
+        -->
+        <dependency>
+            <groupId>org.mariadb.jdbc</groupId>
+            <artifactId>mariadb-java-client</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- 
+        SPRING BOOT STARTER ACTUATOR
+        Include: endpoint di monitoraggio per applicazioni production-ready
+        Usato per: Health check, metrics, audit, tracing
+        Endpoint: /actuator/health, /actuator/metrics, /actuator/info
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- 
+        SPRING BOOT STARTER VALIDATION
+        Include: Hibernate Validator, Bean Validation API
+        Usato per: Validare input con annotazioni (@NotBlank, @Email, @Positive)
+        Endpoint: Validazione automatica nei controller con @Valid
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+    </dependencies>
+
+    <!-- 
+    ============================================================================
+    BUILD CONFIGURATION
+    ============================================================================
+    Configurazione del processo di build (compilazione, packaging)
+    -->
+    <build>
+        <!-- 
+        PLUGIN DI BUILD
+        I plugin eseguono azioni specifiche durante la build
+        -->
+        <plugins>
+
+            <!-- 
+            MAVEN COMPILER PLUGIN
+            Configura come Maven deve compilare il codice Java
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <!-- 
+                    ANNOTATION PROCESSORS
+                    Processori di annotazioni eseguiti a compile-time
+                    
+                    Lombok: genera automaticamente getter, setter, constructor,
+                    equals, hashCode, toString durante la compilazione.
+                    
+                    Senza questa configurazione, Lombok non funzionerebbe
+                    e vedresti errori "cannot find symbol" per i getter/setter.
+                    -->
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+
+            <!-- 
+            SPRING BOOT MAVEN PLUGIN
+            Plugin ufficiale di Spring Boot per Maven
+            
+            Funzionalità:
+            - Crea JAR eseguibile con tutte le dipendenze incluse
+            - Gestisce il repackage del JAR per l'esecuzione
+            - Fornisce goal come "spring-boot:run"
+            
+            Configurazione:
+            - excludes: esclude Lombok dal JAR finale (non serve a runtime)
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
 
 </project>
